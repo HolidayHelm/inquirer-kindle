@@ -1,0 +1,17 @@
+services:
+  - type: cron
+    name: inquirer-kindle
+    env: node
+    schedule: "0 1 * * *" # Runs every day at 1 AM UTC
+    buildCommand: |
+      apt-get update && \
+      apt-get install -y calibre && \
+      npm install
+    startCommand: node index.js
+    envVars:
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_PASS
+        sync: false
+      - key: KINDLE_EMAIL
+        sync: false
